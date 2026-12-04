@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stoda Next.js app template
 
-## Getting Started
+This is the template every new Stoda app starts from: the stock `create-next-app` 16.5 scaffold (TypeScript, Tailwind,
+ESLint, App Router) plus three Stoda files.
 
-First, run the development server:
+- `CLAUDE.md`: the platform rules, read by Claude Code. It imports the scaffold's `AGENTS.md`.
+- `lib/viewer.ts`: reads the signed-in viewer that Stoda passes to the app.
+- `DECISIONS.md`: what the template holds, what it leaves out, and what would reopen each choice.
+
+## Creating an app
+
+Create apps through Stoda (the Stoda plugin in Claude Code, which uses Aegis's creation tools). Do not use GitHub's
+"Use this template" button: an app made that way is not registered with Stoda, which builds, deploys and signs viewers
+in for the apps it creates.
+
+## Running it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). To see a viewer locally, put `LOCAL_VIEWER_EMAIL=you@example.com`
+in a `.env` file (git ignores it). It works only under `next dev`, never in a production build or on Stoda.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Changing the template
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`main` is the release: new apps copy its latest commit. It changes only by a reviewed pull request. Read
+`DECISIONS.md` before adding anything.
