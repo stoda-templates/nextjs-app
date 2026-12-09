@@ -10,3 +10,6 @@
 6. Do not store data on the app's disk, which a redeploy loses; add a database with the Stoda plugin's database step.
 7. Read the viewer only inside a `<Suspense>` boundary, and never turn off `cacheComponents` to make a page build.
 8. For a local viewer, set `LOCAL_VIEWER_EMAIL` in a `.env` file, which git ignores; it works only under `next dev`.
+9. Work on a clock is a scheduled job, never a timer in the web process (`setInterval`, a timer that re-arms itself, `node-cron`).
+10. Never count on one copy: Stoda replaces the app on every deploy and can run two copies at once, so nothing that matters lives only in memory, and any step can be cut off partway.
+11. Work a request starts that outlives it answers at once and keeps its status in a database row.
