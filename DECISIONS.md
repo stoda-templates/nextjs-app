@@ -15,11 +15,14 @@ Decided: Next.js is the one framework Stoda guides builders through. Stays open:
 repository; Aegis allows several templates per tenant.
 Reopen when: a client asks for guided SvelteKit support.
 
-### No database in the template
+### The template ships a Postgres database and no tables
 
-Decided: the template ships without a database. Stays open: the Stoda plugin adds Postgres one standard way, which Aegis
-detects and provisions.
-Reopen when: most apps add a database within their first 10 pushes.
+Decided by Sid on 2026-12-14; until then the plugin added the database when an app needed one. The template declares
+Postgres through Prisma (`prisma/schema.prisma`, `prisma.config.ts`, `lib/db.ts`, `/api/health`) and has no tables. Why:
+Stoda creates an app's managed database only on the app's first deploy, so the first commit must already declare it. An
+app that adds its first database after that deploy gets none, and fails to start. Stays open: the plugin's
+`/stoda:db-model` adds every table; Stoda could later create a database on any deploy.
+Reopen when: most apps add no table within their first 10 pushes, or Stoda creates a database on a later deploy.
 
 ### No sign-in code in the app; one header helper
 
@@ -48,9 +51,8 @@ Reopen when: Stoda's build needs something from the app that only a Dockerfile c
 
 ### Docker Compose file
 
-Left out: the app needs no local services until it has a database, and the plugin's database step brings what local
-development then needs.
-Reopen when: apps without a database need a local service that `npm run dev` cannot provide.
+Left out: the app's only local service is Postgres, and the plugin's own Compose files run it.
+Reopen when: apps need a local service that the plugin's Compose files cannot provide.
 
 ### Terraform
 
@@ -69,22 +71,16 @@ needs it.
 Left out: no `vercel.json` or other host's configuration. Stoda is the host.
 Reopen when: Stoda supports deploying the app somewhere that needs its own configuration file.
 
-### Database client, ORM, schema, migrations and seed data
+### Tables, migrations and seed data
 
-Left out: an app that never stores data never carries them. The plugin's database step adds them in the one form Aegis
-detects, provisions and migrates.
-Reopen when: most apps add a database within their first 10 pushes (the "No database in the template" entry).
+Left out: each app's tables are its own, and a sample table would be copied into every app and then removed. An app with
+no migrations still builds and starts. `/stoda:db-model` adds the first table and its migration.
+Reopen when: most apps start by adding the same table.
 
 ### Sign-in code
 
 Left out: Stoda signs viewers in before a request reaches the app; `lib/viewer.ts` only reads the result.
 Reopen when: apps need access rules beyond "signed in".
-
-### Health route
-
-Left out: Stoda health-checks `/`, which the template already answers with 200. `/api/health` arrives with the database
-step.
-Reopen when: Stoda health-checks a path other than `/` for an app without a database.
 
 ### Job, webhook and long-running-task examples
 
