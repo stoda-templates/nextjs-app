@@ -1,12 +1,12 @@
 # Stoda Next.js app template
 
 This is the template every new Stoda app starts from: the stock `create-next-app` 16.5 scaffold (TypeScript, Tailwind,
-ESLint, App Router) plus three Stoda files and an empty Postgres database.
+ESLint, App Router) plus three Stoda files and a Postgres database with no tables.
 
 - `CLAUDE.md`: the platform rules, read by Claude Code. It imports the scaffold's `AGENTS.md`.
 - `lib/viewer.ts`: reads the signed-in viewer that Stoda passes to the app.
 - `DECISIONS.md`: what the template holds, what it leaves out, and what would reopen each choice.
-- The database, through Prisma, with no tables yet: `prisma/schema.prisma`, `prisma.config.ts`, `lib/db.ts` (the client)
+- The database, through Prisma: `prisma/schema.prisma`, `prisma.config.ts`, `lib/db.ts` (the client)
   and `app/api/health/route.ts` (answers 200 when the database does, 503 when it does not). Stoda creates the app's
   database on its first deploy. Add tables with the plugin's `/stoda:db-model`.
 
