@@ -1,0 +1,11 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+// No url here: prisma.config.ts reads DATABASE_URL from the environment.
+datasource db {
+  provider = "postgresql"
+}
+
+// Models go below. Add them with /stoda:add-database or /stoda:db-model; never with prisma db push.
