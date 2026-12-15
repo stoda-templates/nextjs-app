@@ -7,7 +7,9 @@ import { defineConfig } from "prisma/config";
 //
 // Prisma's migration engine ignores sslmode=verify-full and would accept any certificate (ADR-035 Decision 6, tested
 // by the plugin's test-db-step). So for verify-full it gets the same check in its own spelling: sslmode=require,
-// sslaccept=strict (chain and host name), and sslcert set to the absolute path of the CA in NODE_EXTRA_CA_CERTS.
+// sslaccept=strict (chain and host name), and SSL_CERT_FILE set to the absolute path of the CA bundle in
+// NODE_EXTRA_CA_CERTS, so the engine's OpenSSL trusts that bundle in place of its default store. Not sslcert: the
+// engine trusts only the first certificate of an sslcert file, and Stoda's RDS bundle holds many roots (STO-2222).
 const LOOPBACK = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
 
 // Off this computer the URL must be verify-full, as lib/db.ts requires; the error never quotes the URL.
@@ -24,7 +26,7 @@ function engineUrl(url: string | undefined): string {
   parsed.searchParams.set("sslmode", "require");
   parsed.searchParams.set("sslaccept", "strict");
   const ca = process.env.NODE_EXTRA_CA_CERTS;
-  if (ca) parsed.searchParams.set("sslcert", path.resolve(ca));
+  if (ca) process.env.SSL_CERT_FILE = path.resolve(ca);
   return parsed.toString();
 }
 
